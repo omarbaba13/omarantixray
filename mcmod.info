@@ -1,0 +1,15 @@
+[
+  {
+    "modid": "omarantixray",
+    "name": "Omar Anti-Xray",
+    "description": "Server-side anti-xray for Minecraft 1.12.2 Forge.",
+    "version": "${version}",
+    "mcversion": "1.12.2",
+    "authorList": ["Omar"],
+    "credits": "Experimental development build",
+    "url": "",
+    "updateUrl": "",
+    "screenshots": [],
+    "dependencies": []
+  }
+]
