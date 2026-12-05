@@ -1,0 +1,35 @@
+name: Build OmarAntiXray
+
+on:
+  push:
+    branches: ["**"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kodu çek
+        uses: actions/checkout@v4
+
+      - name: JDK 8 kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "8"
+
+      - name: Gradle kur (ForgeGradle 2.3 ile uyumlu eski sürüm)
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "4.9"
+
+      - name: Modu derle
+        run: gradle build --no-daemon --stacktrace
+
+      - name: Üretilen .jar dosyasını yükle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: OmarAntiXray-jar
+          path: build/libs/*.jar
+          if-no-files-found: warn
